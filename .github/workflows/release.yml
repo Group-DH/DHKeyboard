@@ -38,14 +38,15 @@ jobs:
         with:
           name: DHKeyboard ${{ github.ref_name }}
           generate_release_notes: true
-          files: App/release/DHKeyboard-v*.exe
+          files: App/release/DHKeyboard-Setup-v*.exe
           body: |
-            **Run:** download `DHKeyboard-${{ github.ref_name }}.exe` below and double-click it. Nothing to install and no admin rights are needed.
-            The keyboard needs a touchscreen. It locks itself full screen on the built-in screen of your laptop, or asks you to tap the touchscreen you want to use.
+            **Install or update:** download `DHKeyboard-Setup-${{ github.ref_name }}.exe` below and double-click it. No admin rights are needed.
+            If DHKeyboard is already installed, it is closed and updated in place. Your settings are kept.
+            Icarus can also install and update it: double-click him and press the keyboard.
 
       - name: Keep the files (manual run)
         if: ${{ !startsWith(github.ref, 'refs/tags/') }}
         uses: actions/upload-artifact@v4
         with:
           name: DHKeyboard-windows
-          path: App/release/DHKeyboard-v*.exe
+          path: App/release/DHKeyboard-Setup-v*.exe

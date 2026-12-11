@@ -57,5 +57,5 @@ $writer.Dispose()
 
 & $csc /nologo /target:winexe /optimize+ /codepage:65001 "/win32icon:$icon" "/out:$exe" /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.Core.dll /r:System.Management.dll $sources
 if ($LASTEXITCODE -ne 0) { throw 'Compile failed' }
-Copy-Item $exe (Join-Path $release "DHKeyboard-v$version.exe") -Force
+Copy-Item $exe (Join-Path $release "DHKeyboard-Setup-v$version.exe") -Force
 Write-Host "Built DHKeyboard v$version"

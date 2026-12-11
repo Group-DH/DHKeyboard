@@ -11,7 +11,7 @@ namespace DHKeyboard
 {
     static class Inject
     {
-        public const uint LeftDown = 0x2, LeftUp = 0x4, RightDown = 0x8, RightUp = 0x10, MiddleDown = 0x20, MiddleUp = 0x40, Wheel = 0x800, HWheel = 0x1000;
+        public const uint LeftDown = 0x2, LeftUp = 0x4, RightDown = 0x8, RightUp = 0x10, MiddleDown = 0x20, MiddleUp = 0x40, Wheel = 0x800, HWheel = 0x1000, Move = 0x1;
 
         static readonly IntPtr Mark = new IntPtr(0x44484B42);
         static readonly int Size = Marshal.SizeOf(typeof(Native.INPUT));

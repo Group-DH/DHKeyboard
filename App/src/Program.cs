@@ -5,6 +5,8 @@
 **/
 
 using System;
+using System.Diagnostics;
+using System.Linq;
 using System.Threading;
 using System.Windows.Forms;
 
@@ -13,7 +15,7 @@ namespace DHKeyboard
     static class Program
     {
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
             try
             {
@@ -26,7 +28,26 @@ namespace DHKeyboard
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            using (var mutex = new Mutex(false, "Group DH DHKeyboard"))
+            if (args.Contains("--uninstall"))
+            {
+                Settings.Load();
+                Installer.Uninstall(args.Contains("--quiet"));
+                return;
+            }
+            if (Installer.IsSetupFile || args.Contains("--setup"))
+            {
+                Settings.Load();
+                try { Installer.Install(); }
+                catch (Exception e)
+                {
+                    if (!args.Contains("/S")) MessageBox.Show(Settings.T("DHKeyboard could not be installed: ", "DHKeyboard kon niet geïnstalleerd worden: ", "DHKeyboard n'a pas pu être installé : ", "DHKeyboard konnte nicht installiert werden: ") + e.Message, "DHKeyboard", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                if (!args.Contains("/S") || args.Contains("--force-run")) Process.Start(Installer.Exe);
+                return;
+            }
+
+            using (var mutex = new Mutex(false, Installer.MutexName))
             {
                 bool owned;
                 try { owned = mutex.WaitOne(0); }

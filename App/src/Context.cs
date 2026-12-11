@@ -6,6 +6,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
@@ -23,7 +24,20 @@ namespace DHKeyboard
             GC.KeepAlive(invoker.Handle);
             SystemEvents.DisplaySettingsChanged += OnDisplays;
             Application.ApplicationExit += (s, e) => { if (keyboard != null) keyboard.ReleaseAll(); };
+            ListenForQuit();
             Place();
+        }
+
+        void ListenForQuit()
+        {
+            EventWaitHandle quit;
+            try { quit = new EventWaitHandle(false, EventResetMode.AutoReset, Installer.QuitName); }
+            catch { return; }
+            new Thread(() =>
+            {
+                quit.WaitOne();
+                try { invoker.BeginInvoke(new Action(Quit)); } catch { }
+            }) { IsBackground = true }.Start();
         }
 
         void OnDisplays(object sender, EventArgs e)

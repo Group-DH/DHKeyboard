@@ -26,6 +26,7 @@ namespace DHKeyboard
         int gestureFingers;
         bool gestureMoved, dragging;
         float moveX, moveY, scrollX, scrollY;
+        System.Windows.Forms.Timer settle;
 
         void PadDown(uint id, Point pt)
         {
@@ -98,6 +99,7 @@ namespace DHKeyboard
             if (!fingers.Remove(id)) return;
             InvalidatePad();
             if (fingers.Count > 0) return;
+            Settle();
             var now = DateTime.Now;
             if (dragging)
             {
@@ -123,6 +125,21 @@ namespace DHKeyboard
                 Inject.Mouse(Inject.MiddleDown, 0);
                 Inject.Mouse(Inject.MiddleUp, 0);
             }
+        }
+
+        void Settle()
+        {
+            if (settle == null)
+            {
+                settle = new System.Windows.Forms.Timer { Interval = 90 };
+                settle.Tick += (s, e) =>
+                {
+                    settle.Stop();
+                    if (fingers.Count == 0) Inject.Mouse(Inject.Move, 0);
+                };
+            }
+            settle.Stop();
+            settle.Start();
         }
 
         void ResetPad()

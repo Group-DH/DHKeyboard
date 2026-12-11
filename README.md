@@ -18,7 +18,7 @@ DHKeyboard locks itself full screen on the built-in touchscreen of the laptop. W
 
 Below the keyboard there is a touchpad: move with one finger, tap to click, tap and hold to drag, scroll with two fingers, tap with two fingers to right-click and with three to middle-click. The gear in the top right corner opens the settings: theme (light, dark or system), language (English, Dutch, French or German), key sound, touchpad, another touchscreen and close. Like the other DH apps, it uses the light theme out of the box, and the theme and language are shared with DHFile, DHMail, DHTerminal and DHIcarus: change them in one app and all of them follow. Icarus can walk on top of the keyboard.
 
-**Run:** download `DHKeyboard-vX.Y.Z.exe` from the latest release and double-click it. Nothing to install and no admin rights are needed. Windows only sends keys to apps that run as administrator when DHKeyboard runs as administrator too.
+**Install:** download `DHKeyboard-Setup-vX.Y.Z.exe` from the latest release and double-click it, or let Icarus install it: double-click him and press the keyboard. DHKeyboard installs for your user only, without admin rights, and can be removed in Windows Settings > Apps. Windows only lets it type into apps that run as administrator when DHKeyboard runs as administrator too.
 
 I kindly request your thorough examination and absorption of the comprehensive documentation incorporated within the confines of this repository. Your diligent review of the diverse materials provided herein will undoubtedly enhance your understanding of the intricacies and nuances associated with the contents therein.
 
